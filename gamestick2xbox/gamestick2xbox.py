@@ -55,12 +55,18 @@ def init():
     pygame.joystick.init()
 
 
+def is_virtual(j):
+    """Ignora mandos 'Xbox' (los virtuales que crea este mismo programa)."""
+    return "xbox" in j.get_name().lower()
+
+
 def open_pads():
     pads = []
     for i in range(pygame.joystick.get_count()):
         j = pygame.joystick.Joystick(i)
         j.init()
-        pads.append(j)
+        if not is_virtual(j):
+            pads.append(j)
     return pads
 
 
@@ -259,6 +265,11 @@ def cmd_run():
     def attach(device_index):
         j = pygame.joystick.Joystick(device_index)
         j.init()
+        if is_virtual(j):
+            return  # no re-convertir los mandos Xbox virtuales (evita bucle)
+        if len(active) >= 4:
+            print("(!) Máximo 4 mandos Xbox virtuales.")
+            return
         m = cfg.get(j.get_name())
         if not m:
             print(f"(!) '{j.get_name()}' sin mapeo guardado: uso el predeterminado. "
