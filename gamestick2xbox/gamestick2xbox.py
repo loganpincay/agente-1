@@ -17,6 +17,9 @@ import sys
 import time
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+# Este programa SI debe ver los mandos reales aunque el juego los ignore.
+for _k in ("SDL_GAMECONTROLLER_IGNORE_DEVICES", "SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT"):
+    os.environ.pop(_k, None)
 import pygame
 
 CONFIG = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "mapeo.json")
