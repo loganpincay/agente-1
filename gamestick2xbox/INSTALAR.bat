@@ -1,7 +1,8 @@
 @echo off
-echo === Instalando dependencias (necesitas Python 3.9+ con "Add to PATH") ===
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+cd /d "%~dp0"
+set PY=python
+where python >nul 2>&1 || set PY=py
+%PY% -m pip install --upgrade pip & %PY% -m pip install -r requirements.txt
 echo.
-echo vgamepad instala el driver ViGEmBus; si pide permiso, acepta y reinicia la PC.
-pause
+echo ===== Si ves un error arriba, mandame una captura =====
+cmd /k
