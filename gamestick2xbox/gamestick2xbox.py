@@ -48,8 +48,14 @@ TARGETS = [
     ("LY", "stick izquierdo ARRIBA", "stick"),
     ("RX", "stick derecho a la DERECHA", "stick"),
     ("RY", "stick derecho ARRIBA", "stick"),
+    # Solo si el stick derecho de tu mando manda BOTONES (modo digital):
+    ("RXP", "[SOLO SI TU STICK DERECHO MANDA BOTONES] stick derecho a la DERECHA", "btn"),
+    ("RXN", "[SOLO SI TU STICK DERECHO MANDA BOTONES] stick derecho a la IZQUIERDA", "btn"),
+    ("RYP", "[SOLO SI TU STICK DERECHO MANDA BOTONES] stick derecho ARRIBA", "btn"),
+    ("RYN", "[SOLO SI TU STICK DERECHO MANDA BOTONES] stick derecho ABAJO", "btn"),
 ]
-OPTIONAL = {"GUIDE", "LT", "RT", "L3", "R3"}
+OPTIONAL = {"GUIDE", "LT", "RT", "L3", "R3", "RX", "RY", "LX", "LY",
+            "RXP", "RXN", "RYP", "RYN"}
 
 
 # ----------------------------------------------------------------- utilidades
@@ -307,6 +313,11 @@ def cmd_run():
                 def stick(kx, ky):
                     x = read_spec(m.get(kx), s, True)
                     y = read_spec(m.get(ky), s, True)
+                    if kx == "RX":  # stick derecho digital (botones)
+                        x += read_spec(m.get("RXP"), s) - read_spec(m.get("RXN"), s)
+                        y += read_spec(m.get("RYP"), s) - read_spec(m.get("RYN"), s)
+                        x = max(-1.0, min(1.0, x))
+                        y = max(-1.0, min(1.0, y))
                     x = 0.0 if abs(x) < DEADZONE else x
                     y = 0.0 if abs(y) < DEADZONE else y
                     return x, y
