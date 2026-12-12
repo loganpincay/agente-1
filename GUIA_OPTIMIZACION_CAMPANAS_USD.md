@@ -35,6 +35,12 @@ CPA máximo rentable: **$4.50**.
 Apagado: si a las 12:00 a. m. el CPA promedio de los últimos 14 días es > **$4.75** → apagar la campaña.
 Un mal día (CPA alto o sin ventas) no es crítico: lo que decide es el promedio de 14 días.
 
+## Regla del amarre (definida con el usuario, 12-dic)
+1. Amarrar = bajar el presupuesto al mínimo permitido por Meta (cuando el CPA pasa de $4.00 / $4.50).
+2. En la siguiente revisión: si el CPA bajó de **$4.00** (o se estabilizó), volver al presupuesto normal.
+3. Si no baja, se deja amarrada hasta que se estabilice o hasta que termine el día.
+4. Al día siguiente (12 a. m.) se arranca de nuevo con el presupuesto normal.
+
 ## 4. Ajuste de presupuestos a medianoche
 A las 12:00 a. m. bajar los presupuestos de todas las campañas:
 - TikTok: general **$5**.
