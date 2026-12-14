@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__facebook_anuncios__ads_update_entity",
+      "mcp__facebook_anuncios__ads_activate_entity"
+    ]
+  }
+}
