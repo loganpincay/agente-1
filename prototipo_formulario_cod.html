@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formulario pago contra entrega</title>
+<meta name="claude:search" content="Prototipo de una landing con un botón de compra que abre un formulario emergente de pago contra entrega para Ecuador, similar a Releasit. Se elige un combo de cuchillos, se llenan nombre, WhatsApp, provincia y ciudad desplegables, dirección y referencia, y se confirma. Es una prueba visual que no envía pedidos. Fondo verde navideño con luces y un panel que sube con fondo difuminado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Distribución: landing oscura navideña; un panel blanco sube desde abajo con el fondo difuminado. */
+:root{
+  --verde:#0c2b1d;
+  --verde-2:#143d29;
+  --rojo:#c8102e;
+  --rojo-osc:#8f0a20;
+  --crema:#fdf0e0;
+  --dorado:#d9a21b;
+  --tinta:#16181d;
+  --gris:#6b7280;
+  --linea:#e5e7eb;
+  --campo:#f3f4f8;
+  --azul:#1d4ed8;
+  --font:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--verde);color:#fff;overflow-x:hidden}
+body.bloqueado{overflow:hidden}
+
+/* ---------- Landing de prueba ---------- */
+.luces{position:fixed;top:0;left:0;right:0;height:26px;z-index:1;display:flex;justify-content:space-around;padding-top:6px;pointer-events:none}
+.luces i{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;display:block;animation:parpadeo 2.4s ease-in-out infinite}
+.luces i:nth-child(4n+1){background:#e11d48;box-shadow:0 0 12px #e11d48}
+.luces i:nth-child(4n+2){background:#eab308;box-shadow:0 0 12px #eab308;animation-delay:.4s}
+.luces i:nth-child(4n+3){background:#16a34a;box-shadow:0 0 12px #16a34a;animation-delay:.8s}
+.luces i:nth-child(4n){background:#3b82f6;box-shadow:0 0 12px #3b82f6;animation-delay:1.2s}
+@keyframes parpadeo{0%,100%{opacity:1}50%{opacity:.45}}
+.landing{max-width:520px;margin:0 auto;padding:56px 18px 150px}
+.aviso{font-size:12px;line-height:1.4;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:9px 12px;margin-bottom:18px;color:#e6efe9}
+.landing h1{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.landing .sub{color:#c7d8cd;margin:0 0 18px;font-size:15px}
+.foto{background:radial-gradient(circle at 50% 35%,#245a3d,#0f3022);border-radius:18px;padding:18px 10px 8px;border:1px solid rgba(255,255,255,.12)}
+.foto svg{width:100%;height:auto;display:block}
+.puntos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15px}
+.puntos li{display:flex;gap:10px;align-items:flex-start}
+.puntos svg{flex:none;margin-top:2px}
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:2;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(12,43,29,.98) 65%,rgba(12,43,29,0))}
+.barra-compra .in{max-width:520px;margin:0 auto}
+
+.btn-rojo{width:100%;border:0;cursor:pointer;color:#fff;font:900 18px/1.2 var(--font);letter-spacing:.2px;text-transform:uppercase;border-radius:16px;padding:17px 14px;background:linear-gradient(180deg,#e0213d,var(--rojo-osc));box-shadow:0 10px 24px rgba(200,16,46,.38),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s ease,filter .15s ease}
+.btn-rojo:active{transform:scale(.985);filter:brightness(.95)}
+.btn-rojo small{display:block;font:500 12px var(--font);text-transform:none;opacity:.9;margin-top:3px}
+.btn-rojo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ---------- Ventana emergente ---------- */
+.fondo{position:fixed;inset:0;z-index:10;visibility:hidden;opacity:0;background:rgba(6,18,12,.45);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:opacity .35s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease,visibility 0s linear .45s}
+.fondo.abierto{visibility:visible;opacity:1;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:opacity .35s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease,visibility 0s}
+.panel{position:fixed;left:50%;bottom:0;z-index:11;width:100%;max-width:520px;height:calc(100% - 64px);display:flex;flex-direction:column;background:#fff;color:var(--tinta);border-radius:20px 20px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.22,.95,.28,1);will-change:transform;visibility:hidden}
+.panel.abierto{transform:translate(-50%,0);visibility:visible}
+@media (min-width:700px){.panel{height:min(860px,calc(100% - 48px));bottom:24px;border-radius:20px}}
+.cab{flex:none;display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--linea)}
+.cab .titulo{flex:1;font-weight:700;font-size:21px;letter-spacing:.2px;text-transform:uppercase}
+.cab button{border:0;background:none;padding:6px;border-radius:10px;cursor:pointer;color:var(--tinta);display:grid;place-items:center}
+.cab button:focus-visible{outline:2px solid var(--azul)}
+.cuerpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 8px;-webkit-overflow-scrolling:touch}
+.sep{border:0;border-top:1px solid var(--linea);margin:0 0 16px}
+
+/* Combos */
+.combos{display:grid;gap:12px}
+.combo{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:2px solid #e8e8ea;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.combo input{position:absolute;opacity:0;pointer-events:none}
+.combo.sel{border-color:#c4151f;background:#fdf0e0;box-shadow:0 6px 18px rgba(196,21,31,.12)}
+.combo .mini{flex:none;width:78px;height:78px;border-radius:12px;background:#f6e8d3;display:grid;place-items:center;overflow:hidden}
+.combo .info{flex:1;min-width:0}
+.combo .nombre{font-size:17px;font-weight:500;line-height:1.25}
+.combo .precio{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.combo .precio b{font-size:21px;font-weight:500}
+.combo .tachado{color:#7a7a80;text-decoration:line-through;font-size:16px}
+.chip{display:inline-block;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:#f1ece4}
+.chip.oro{background:var(--dorado);color:#fff;font-weight:700}
+.mejor{display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;font-weight:700;font-size:15px;padding:7px 13px;border-radius:999px;margin-top:8px}
+.radio{flex:none;align-self:flex-start;width:24px;height:24px;border-radius:50%;border:2px solid #e0cf9e;background:#fff;display:grid;place-items:center;transition:border-color .2s}
+.combo.sel .radio{border-color:#c4151f}
+.radio::after{content:"";width:12px;height:12px;border-radius:50%;background:#c4151f;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.combo.sel .radio::after{transform:scale(1)}
+.combo:focus-within{outline:2px solid var(--azul);outline-offset:2px}
+
+/* Resumen */
+.resumen{margin:18px 0 20px;background:#dcdcdc;border-radius:16px;padding:20px 22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.resumen .fila{display:flex;justify-content:space-between;font-size:20px;color:#222;margin:2px 0 12px}
+.resumen .fila:last-child{margin-bottom:0}
+.resumen .total{font-weight:700;font-size:23px;margin-top:20px}
+.resumen .total b{font-size:32px;font-weight:700}
+.h-seccion{font-size:22px;color:#444;margin:0 0 10px;font-weight:400}
+.envio{display:flex;align-items:center;gap:20px;border:1.5px solid #c9552f;border-radius:12px;padding:16px 18px;margin-bottom:22px;font-size:19px;font-weight:700}
+.envio .punto{width:34px;height:34px;border-radius:50%;border:2px solid #1d4ed8;display:grid;place-items:center;flex:none}
+.envio .punto::after{content:"";width:22px;height:22px;border-radius:50%;background:#1d4ed8}
+.envio span.g{margin-left:auto;font-weight:400;color:#555}
+.h-datos{text-align:center;font-size:26px;font-weight:700;margin:6px 0 16px}
+
+/* Campos */
+.campo{margin-bottom:16px}
+.campo label.et{display:flex;gap:6px;font-size:19px;margin-bottom:8px}
+.campo label.et em{color:#d4162c;font-style:normal}
+.campo .nota{font-size:19px;line-height:1.3;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.entrada{position:relative}
+.entrada svg.ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);pointer-events:none;color:#111}
+.entrada input,.entrada select{width:100%;height:56px;border:1.5px solid #dcdde3;border-radius:14px;background:var(--campo);font:400 18px var(--font);color:var(--tinta);padding:0 16px 0 58px;box-shadow:0 6px 14px rgba(20,24,40,.1);appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.entrada select{padding-right:48px;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'><path fill='%23111' d='M7 10l5 6 5-6z'/></svg>");background-repeat:no-repeat;background-position:right 16px center}
+.entrada select:disabled{opacity:.55;cursor:not-allowed}
+.entrada input::placeholder{color:#8a8f9c}
+.entrada input:focus,.entrada select:focus{outline:none;border-color:var(--azul);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.14)}
+.campo.error input,.campo.error select{border-color:#d4162c;background:#fff6f7}
+.msg{display:none;color:#c0122a;font-size:14px;margin-top:6px}
+.campo.error .msg{display:block;animation:sacudir .3s}
+@keyframes sacudir{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.compromiso{display:flex;gap:14px;align-items:flex-start;background:#ecf8d8;border:1.5px solid #8bc34a;border-radius:14px;padding:18px;margin:6px 0 16px;cursor:pointer;font-size:19px;line-height:1.35}
+.compromiso.error{border-color:#d4162c;background:#fff1f2}
+.caja{flex:none;width:34px;height:34px;border:2px solid #777;border-radius:8px;background:#fff;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.caja svg{opacity:0;transform:scale(.4);transition:all .2s cubic-bezier(.3,1.6,.5,1)}
+input:checked + .caja{background:#1d4ed8;border-color:#1d4ed8}
+input:checked + .caja svg{opacity:1;transform:scale(1)}
+.compromiso input,.prioritario input{position:absolute;opacity:0;pointer-events:none}
+.compromiso,.prioritario{position:relative}
+.prioritario{display:flex;gap:18px;align-items:center;background:#dbeaf7;border:2.5px solid #1d6fc4;border-radius:16px;padding:20px 22px;margin-bottom:20px;cursor:pointer;font-size:23px;line-height:1.3}
+.prioritario b{font-weight:900}
+.prioritario .p2{font-size:22px;color:#444;margin-top:6px}
+.prioritario:focus-within,.compromiso:focus-within{outline:2px solid var(--azul);outline-offset:2px}
+
+.pie{flex:none;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#fff 75%,rgba(255,255,255,0));margin-top:-6px}
+.seguro{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#667;margin-top:8px}
+
+/* Éxito */
+.exito{text-align:center;padding:26px 6px 20px}
+.exito .check{width:86px;height:86px;margin:6px auto 18px}
+.exito .check circle{stroke:#16a34a;stroke-width:4;fill:none;stroke-dasharray:252;stroke-dashoffset:252;animation:trazo .7s .1s ease forwards}
+.exito .check path{stroke:#16a34a;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:trazo .45s .65s ease forwards}
+@keyframes trazo{to{stroke-dashoffset:0}}
+.exito h2{font-size:26px;margin:0 0 8px}
+.exito p{color:#444;font-size:17px;line-height:1.4;margin:0 0 14px}
+.ficha{text-align:left;background:#f6f6f8;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.6;margin:14px 0}
+.ficha b{font-weight:700}
+details{text-align:left;margin:10px 0}
+summary{cursor:pointer;color:var(--azul);font-size:15px}
+pre{background:#10131a;color:#c8f2d4;border-radius:12px;padding:12px;font-size:12.5px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.btn-sec{border:2px solid var(--tinta);background:#fff;color:var(--tinta);border-radius:14px;padding:14px 22px;font:700 17px var(--font);cursor:pointer;width:100%;margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main class="landing">
+  <div class="aviso"><b>Prototipo de prueba.</b> Esta página no está conectada a tu tienda y no envía pedidos. Toca el botón rojo para ver el formulario.</div>
+  <h1>Cuchillo Samurái Dragón con funda</h1>
+  <p class="sub">Hoja negra con dragón grabado. Ideal para la parrilla y la cocina. Pagas al recibir.</p>
+  <div class="foto" id="fotoHero"></div>
+  <ul class="puntos">
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Envío gratis a todo Ecuador</li>
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pago contra entrega: pagas cuando lo recibes</li>
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Con funda protectora incluida</li>
+  </ul>
+</main>
+
+<div class="barra-compra"><div class="in">
+  <button class="btn-rojo" id="abrir" type="button">Comprar ahora<small>Pago cuando recibes</small></button>
+</div></div>
+
+<div class="fondo" id="fondo"></div>
+
+<section class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="tituloPanel" aria-hidden="true">
+  <div class="cab">
+    <button type="button" id="inicio" aria-label="Volver al inicio">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+    </button>
+    <div class="titulo" id="tituloPanel">Pago cuando recibes</div>
+    <button type="button" id="cerrar" aria-label="Cerrar">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <form id="form" novalidate style="display:contents">
+    <div class="cuerpo" id="cuerpo">
+      <hr class="sep">
+      <div class="combos" id="combos" role="radiogroup" aria-label="Elige tu combo"></div>
+
+      <div class="resumen" aria-live="polite">
+        <div class="fila"><span>Subtotal</span><span id="rSub">$30.00</span></div>
+        <div class="fila" id="rPrioFila" style="display:none"><span>Envío prioritario</span><span>$1.99</span></div>
+        <div class="fila"><span>Envío</span><span>Gratis</span></div>
+        <div class="fila total"><span>Total</span><b id="rTotal">$30.00</b></div>
+      </div>
+
+      <h3 class="h-seccion">Método de envío</h3>
+      <div class="envio"><span class="punto"></span><span>Envío gratis</span><span class="g">Gratis</span></div>
+
+      <h2 class="h-datos">Ingresa tus datos de entrega</h2>
+
+      <div class="campo" id="c-nombre">
+        <label class="et" for="nombre">Nombre <em>*</em></label>
+        <div class="entrada">
+          <svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6z"/></svg>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
+        </div>
+        <div class="msg">Escribe tu nombre y apellido.</div>
+      </div>
+
+      <div class="campo" id="c-telefono">
+        <label class="et" for="telefono">WhatsApp <em>*</em></label>
+        <div class="entrada">
+          <svg class="ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.9A9 9 0 1 1 8 19.5z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1.2-1.5-2-1-.9.6a4 4 0 0 1-1.8-1.8l.6-.9-1-2z" fill="currentColor" stroke="none"/></svg>
+          <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej: 0991234567" maxlength="14">
+        </div>
+        <div class="msg">Escribe un número de Ecuador, por ejemplo 0991234567.</div>
+      </div>
+
+      <div class="campo" id="c-provincia">
+        <label class="et" for="provincia">Provincia <em>*</em></label>
+        <div class="entrada">
+          <select id="provincia" name="provincia" style="padding-left:20px"><option value="">Provincia</option></select>
+        </div>
+        <div class="msg">Elige tu provincia.</div>
+      </div>
+
+      <div class="campo" id="c-ciudad">
+        <label class="et" for="ciudad">Ciudad <em>*</em></label>
+        <div class="entrada">
+          <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <select id="ciudad" name="ciudad" disabled><option value="">Primero elige la provincia</option></select>
+        </div>
+        <div class="msg">Elige tu ciudad.</div>
+      </div>
+
+      <div class="campo" id="c-direccion">
+        <label class="et" for="direccion">Dirección <em>*</em></label>
+        <div class="entrada">
+          <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <input id="direccion" name="direccion" type="text" autocomplete="street-address" placeholder="Ej: Av. Amazonas N24-15 y Colón, Quito">
+        </div>
+        <div class="msg">Escribe calle principal, número y calle secundaria.</div>
+      </div>
+
+      <div class="campo" id="c-referencia">
+        <div class="nota"><label for="referencia">Referencia (o escribe: Retiro en agencia SERVIENTREGA)</label><em style="color:#d4162c;font-style:normal">*</em></div>
+        <div class="entrada">
+          <svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <input id="referencia" name="referencia" type="text" placeholder="Ej: casa blanca frente al parque. Si prefieres retirar...">
+        </div>
+        <div class="msg">Escribe una referencia o "Retiro en agencia SERVIENTREGA".</div>
+      </div>
+
+      <label class="compromiso" id="c-compromiso">
+        <input type="checkbox" id="compromiso">
+        <span class="caja"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span>Me comprometo a recibir mi pedido y pagarlo al recibirlo.</span>
+      </label>
+
+      <label class="prioritario">
+        <input type="checkbox" id="prioritario">
+        <span class="caja"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span>Agrega <b>Envío prioritario</b> por solo <b>$1.99</b><div class="p2">Despacho en menos de 24 horas</div></span>
+      </label>
+    </div>
+
+    <div class="pie">
+      <button class="btn-rojo" type="submit" id="enviar">Completa tu compra<br>- <span id="bTotal">$30.00</span></button>
+      <div class="seguro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagas en efectivo cuando recibes tu pedido</div>
+    </div>
+  </form>
+</section>
+
+<script>
+/* ---------- Datos ---------- */
+const COMBOS = [
+  {id:"c1", nombre:"1 cuchillo + 1 funda", precio:30.00, antes:null, chip:"Envío gratis", chipOro:false, mejor:false, n:1},
+  {id:"c2", nombre:"2 cuchillos + 2 fundas + recetas", precio:39.99, antes:60.00, chip:"Ahorras $20.01 + regalo", chipOro:false, mejor:true, n:2},
+  {id:"c3", nombre:"3 cuchillos + 3 fundas + recetas", precio:50.00, antes:90.00, chip:"Ahorras $40 + regalo", chipOro:true, mejor:false, n:3}
+];
+const PRIORITARIO = 1.99;
+
+const UBICACIONES = {
+ "Azuay":["Cuenca","Girón","Gualaceo","Nabón","Paute","Pucará","San Fernando","Santa Isabel","Sigsig","Oña","Chordeleg","El Pan","Sevilla de Oro","Guachapala","Camilo Ponce Enríquez"],
+ "Bolívar":["Guaranda","Chillanes","Chimbo","Echeandía","San Miguel","Caluma","Las Naves"],
+ "Cañar":["Azogues","Biblián","Cañar","La Troncal","El Tambo","Déleg","Suscal"],
+ "Carchi":["Tulcán","Bolívar","Espejo","Mira","Montúfar","San Pedro de Huaca"],
+ "Chimborazo":["Riobamba","Alausí","Colta","Chambo","Chunchi","Guamote","Guano","Pallatanga","Penipe","Cumandá"],
+ "Cotopaxi":["Latacunga","La Maná","Pangua","Pujilí","Salcedo","Saquisilí","Sigchos"],
+ "El Oro":["Machala","Arenillas","Atahualpa","Balsas","Chilla","El Guabo","Huaquillas","Las Lajas","Marcabelí","Pasaje","Piñas","Portovelo","Santa Rosa","Zaruma"],
+ "Esmeraldas":["Esmeraldas","Atacames","Eloy Alfaro","Muisne","Quinindé","Rioverde","San Lorenzo"],
+ "Galápagos":["San Cristóbal","Isabela","Santa Cruz"],
+ "Guayas":["Guayaquil","Durán","Daule","Samborondón","Milagro","Naranjal","Naranjito","El Triunfo","Balzar","Colimes","Balao","Playas","Posorja","Pedro Carbo","Salitre","Santa Lucía","Yaguachi","Simón Bolívar","Marcelino Maridueña","Lomas de Sargentillo","Isidro Ayora","Nobol","Palestina","El Empalme","Jujan"],
+ "Imbabura":["Ibarra","Atuntaqui","Cotacachi","Otavalo","Pimampiro","Urcuquí"],
+ "Loja":["Loja","Cariamanga","Catamayo","Celica","Chaguarpamba","Espíndola","Gonzanamá","Macará","Catacocha","Puyango","Saraguro","Sozoranga","Zapotillo","Pindal","Quilanga","Olmedo"],
+ "Los Ríos":["Babahoyo","Baba","Buena Fe","Mocache","Montalvo","Palenque","Puebloviejo","Quevedo","Quinsaloma","Urdaneta","Valencia","Ventanas","Vinces"],
+ "Manabí":["Portoviejo","Manta","Montecristi","Chone","El Carmen","Flavio Alfaro","Jama","Jaramijó","Jipijapa","Junín","Olmedo","Paján","Pedernales","Pichincha","Rocafuerte","San Vicente","Santa Ana","Bahía de Caráquez","Tosagua","Calceta","24 de Mayo"],
+ "Morona Santiago":["Macas","Gualaquiza","Limón Indanza","Palora","Santiago","Sucúa","Huamboya","San Juan Bosco","Taisha","Logroño","Pablo Sexto","Tiwintza"],
+ "Napo":["Tena","Archidona","El Chaco","Quijos","Carlos Julio Arosemena Tola"],
+ "Orellana":["Francisco de Orellana (El Coca)","Aguarico","La Joya de los Sachas","Loreto"],
+ "Pastaza":["Puyo","Mera","Santa Clara","Arajuno"],
+ "Pichincha":["Quito","Cayambe","Machachi","Tabacundo","Sangolquí","San Miguel de los Bancos","Pedro Vicente Maldonado","Puerto Quito"],
+ "Santa Elena":["Santa Elena","La Libertad","Salinas"],
+ "Santo Domingo de los Tsáchilas":["Santo Domingo","La Concordia"],
+ "Sucumbíos":["Lago Agrio","Shushufindi","Gonzalo Pizarro","Putumayo","Sucumbíos","Cascales","Cuyabeno"],
+ "Tungurahua":["Ambato","Baños de Agua Santa","Cevallos","Mocha","Patate","Quero","Pelileo","Píllaro","Tisaleo"],
+ "Zamora Chinchipe":["Zamora","Centinela del Cóndor","Chinchipe","El Pangui","Nangaritza","Palanda","Paquisha","Yacuambi","Yantzaza"]
+};
+
+/* ---------- Ilustraciones ---------- */
+function cuchillo(x,y,rot,esc){
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+esc+')">'+
+   '<path d="M-14 -70 L14 -70 L20 40 L0 62 L-20 40 Z" fill="#17181c"/>'+
+   '<path d="M-6 -55 C6 -40 -8 -20 4 -2 C-6 8 6 24 -2 40" stroke="#6e7480" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
+   '<rect x="-11" y="40" width="22" height="46" rx="5" fill="#2b2118"/>'+
+   '<circle cx="0" cy="50" r="2.6" fill="#c9b27a"/><circle cx="0" cy="62" r="2.6" fill="#c9b27a"/><circle cx="0" cy="74" r="2.6" fill="#c9b27a"/>'+
+   '</g>';
+}
+function funda(x,y,rot,esc){
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+esc+')"><path d="M-17 -64 L17 -64 L22 46 L0 70 L-22 46 Z" fill="#4a2c1e"/><path d="M-17 -64 L17 -64" stroke="#2f1b12" stroke-width="5"/><path d="M-12 -50 L-10 38" stroke="#6b4331" stroke-width="2"/></g>';
+}
+function svgMini(n){
+  let g="";
+  const pos={1:[[50,50,28]],2:[[36,50,22],[66,50,22]],3:[[28,50,18],[50,50,18],[72,50,18]]}[n];
+  pos.forEach(function(p,i){ g+=funda(p[0]-(n>1?6:10),p[1]+2,-28,p[2]/70*0.8)+cuchillo(p[0]+(n>1?6:10),p[1],-28,p[2]/70*0.8); });
+  return '<svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true">'+g+'</svg>';
+}
+function svgHero(){
+  return '<svg viewBox="0 0 400 250" aria-label="Cuchillos con fundas"><g>'+
+   funda(130,130,-24,1.15)+cuchillo(165,125,-24,1.15)+
+   funda(220,135,-24,1.15)+cuchillo(255,130,-24,1.15)+
+   funda(300,140,-24,1.15)+cuchillo(335,135,-24,1.15)+
+   '</g></svg>';
+}
+document.getElementById("fotoHero").innerHTML = svgHero();
+
+/* ---------- Estado ---------- */
+const $ = function(s){return document.querySelector(s)};
+let comboSel = "c1";
+const fmt = function(n){return "$"+n.toFixed(2)};
+
+function pintarCombos(){
+  const cont = $("#combos"); cont.innerHTML = "";
+  COMBOS.forEach(function(c){
+    const el = document.createElement("label");
+    el.className = "combo"+(c.id===comboSel?" sel":"");
+    el.innerHTML =
+      '<input type="radio" name="combo" value="'+c.id+'"'+(c.id===comboSel?" checked":"")+'>'+
+      '<div class="mini">'+svgMini(c.n)+'</div>'+
+      '<div class="info">'+
+        '<div class="nombre">'+c.nombre+'</div>'+
+        '<div class="precio">'+(c.antes?'<span class="tachado">'+fmt(c.antes)+'</span>':'')+'<b>'+fmt(c.precio)+'</b>'+
+        (c.id==="c1"?'<span class="chip">'+c.chip+'</span>':'')+'</div>'+
+        (c.id!=="c1"?'<span class="chip'+(c.chipOro?' oro':'')+'">'+c.chip+'</span>':'')+
+        (c.mejor?'<div><span class="mejor"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#ff7a1a" d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 13c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-10z"/></svg>Mejor Oferta</span></div>':'')+
+      '</div><span class="radio" aria-hidden="true"></span>';
+    el.querySelector("input").addEventListener("change", function(){comboSel=c.id;pintarCombos();actualizarTotales();});
+    cont.appendChild(el);
+  });
+}
+function totalActual(){
+  const c = COMBOS.find(function(x){return x.id===comboSel});
+  return {combo:c, sub:c.precio, prio:$("#prioritario").checked?PRIORITARIO:0, total:c.precio+($("#prioritario").checked?PRIORITARIO:0)};
+}
+function actualizarTotales(){
+  const t = totalActual();
+  $("#rSub").textContent = fmt(t.sub);
+  $("#rPrioFila").style.display = t.prio ? "flex" : "none";
+  $("#rTotal").textContent = fmt(t.total);
+  $("#bTotal").textContent = fmt(t.total);
+}
+
+/* Provincia y ciudad en cascada */
+(function(){
+  const sp = $("#provincia");
+  Object.keys(UBICACIONES).sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(p){
+    const o = document.createElement("option"); o.value=p; o.textContent=p; sp.appendChild(o);
+  });
+  sp.addEventListener("change", function(){
+    const sc = $("#ciudad");
+    sc.innerHTML = "";
+    if(!sp.value){
+      sc.disabled = true;
+      sc.innerHTML = '<option value="">Primero elige la provincia</option>';
+      return;
+    }
+    const base = document.createElement("option"); base.value=""; base.textContent="Ciudad"; sc.appendChild(base);
+    UBICACIONES[sp.value].slice().sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(c){
+      const o=document.createElement("option"); o.value=c; o.textContent=c; sc.appendChild(o);
+    });
+    sc.disabled = false;
+    limpiarError("c-provincia");
+  });
+})();
+
+/* ---------- Abrir y cerrar con animación ---------- */
+const fondo=$("#fondo"), panel=$("#panel"), abrirBtn=$("#abrir");
+let ultimoFoco=null;
+function abrir(){
+  ultimoFoco=document.activeElement;
+  document.body.classList.add("bloqueado");
+  panel.setAttribute("aria-hidden","false");
+  requestAnimationFrame(function(){
+    fondo.classList.add("abierto");
+    panel.classList.add("abierto");
+  });
+  setTimeout(function(){ $("#cerrar").focus({preventScroll:true}); },450);
+}
+function cerrar(){
+  fondo.classList.remove("abierto");
+  panel.classList.remove("abierto");
+  panel.setAttribute("aria-hidden","true");
+  document.body.classList.remove("bloqueado");
+  if(ultimoFoco) ultimoFoco.focus({preventScroll:true});
+}
+abrirBtn.addEventListener("click", abrir);
+$("#cerrar").addEventListener("click", cerrar);
+$("#inicio").addEventListener("click", cerrar);
+fondo.addEventListener("click", cerrar);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && panel.classList.contains("abierto")) cerrar(); });
+
+/* ---------- Validación ---------- */
+function marcarError(id){ $("#"+id).classList.add("error"); }
+function limpiarError(id){ const e=$("#"+id); if(e) e.classList.remove("error"); }
+["nombre","telefono","direccion","referencia"].forEach(function(n){
+  $("#"+n).addEventListener("input", function(){limpiarError("c-"+n);});
+});
+$("#ciudad").addEventListener("change", function(){limpiarError("c-ciudad");});
+$("#compromiso").addEventListener("change", function(){ $("#c-compromiso").classList.remove("error"); });
+$("#prioritario").addEventListener("change", actualizarTotales);
+
+$("#telefono").addEventListener("input", function(e){
+  e.target.value = e.target.value.replace(/[^\d+]/g,"");
+});
+
+function telefonoValido(v){
+  const s = v.replace(/\s|-/g,"");
+  return /^09\d{8}$/.test(s) || /^\+?5939\d{8}$/.test(s);
+}
+function normalizarTelefono(v){
+  let s = v.replace(/[^\d]/g,"");
+  if(s.startsWith("593")) s = s.slice(3);
+  if(s.startsWith("9") && s.length===9) s = "0"+s;
+  return s;
+}
+
+$("#form").addEventListener("submit", function(e){
+  e.preventDefault();
+  let primero = null;
+  const fallo = function(id,el){ marcarError(id); if(!primero) primero=el; };
+  const nombre=$("#nombre").value.trim();
+  if(nombre.split(/\s+/).filter(Boolean).length<2) fallo("c-nombre",$("#nombre"));
+  if(!telefonoValido($("#telefono").value)) fallo("c-telefono",$("#telefono"));
+  if(!$("#provincia").value) fallo("c-provincia",$("#provincia"));
+  if(!$("#ciudad").value) fallo("c-ciudad",$("#ciudad"));
+  if($("#direccion").value.trim().length<8) fallo("c-direccion",$("#direccion"));
+  if($("#referencia").value.trim().length<3) fallo("c-referencia",$("#referencia"));
+  if(!$("#compromiso").checked){ $("#c-compromiso").classList.add("error"); if(!primero) primero=$("#compromiso"); }
+  if(primero){
+    const cont=$("#cuerpo");
+    const y = (primero.closest(".campo")||primero.closest("label")||primero).offsetTop - 12;
+    cont.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    setTimeout(function(){ try{primero.focus({preventScroll:true});}catch(_){} },350);
+    return;
+  }
+  mostrarExito(nombre);
+});
+
+/* ---------- Pantalla de éxito (solo demostración) ---------- */
+function mostrarExito(nombre){
+  const t = totalActual();
+  const carga = {
+    producto: t.combo.nombre,
+    precio_combo: t.combo.precio,
+    envio_prioritario: !!t.prio,
+    total: Number(t.total.toFixed(2)),
+    cliente: {
+      nombre: nombre,
+      whatsapp: normalizarTelefono($("#telefono").value),
+      provincia: $("#provincia").value,
+      ciudad: $("#ciudad").value,
+      direccion: $("#direccion").value.trim(),
+      referencia: $("#referencia").value.trim()
+    },
+    pago: "contra entrega"
+  };
+  $("#form").style.display = "none";
+  const caja = document.createElement("div");
+  caja.className = "cuerpo";
+  caja.innerHTML =
+   '<div class="exito">'+
+   '<svg class="check" viewBox="0 0 86 86"><circle cx="43" cy="43" r="40"/><path d="M26 45l12 12 23-26"/></svg>'+
+   '<h2>¡Pedido registrado!</h2>'+
+   '<p>Gracias, '+escapar(nombre.split(" ")[0])+'. Te escribiremos por WhatsApp para confirmar y coordinar la entrega.</p>'+
+   '<div class="ficha"><b>'+escapar(t.combo.nombre)+'</b><br>Total a pagar al recibir: <b>'+fmt(t.total)+'</b><br>Entrega en '+escapar(carga.cliente.ciudad)+', '+escapar(carga.cliente.provincia)+'</div>'+
+   '<p style="font-size:14px;color:#8a5a00;background:#fff6dc;border-radius:10px;padding:10px 12px"><b>Prueba:</b> no se envió nada a Shopify, a Dropi ni a Chatea Pro.</p>'+
+   '<details><summary>Ver los datos que se enviarían al servidor</summary><pre>'+escapar(JSON.stringify(carga,null,2))+'</pre></details>'+
+   '<button class="btn-sec" type="button" id="nuevo">Hacer otra prueba</button>'+
+   '</div>';
+  panel.appendChild(caja);
+  panel.dataset.exito = "1";
+  caja.querySelector("#nuevo").addEventListener("click", function(){
+    caja.remove();
+    $("#form").style.display = "contents";
+    $("#form").reset();
+    $("#ciudad").innerHTML='<option value="">Primero elige la provincia</option>'; $("#ciudad").disabled=true;
+    comboSel="c1"; pintarCombos(); actualizarTotales();
+    $("#cuerpo").scrollTo({top:0});
+  });
+}
+function escapar(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+pintarCombos();
+actualizarTotales();
+</script>
+</body>
+</html>
