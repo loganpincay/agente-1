@@ -21,7 +21,7 @@ Por cada 100 pedidos creados: ~49 entregados y ~27 devueltos (cuestan flete).
 |---|---|---|---|
 | CPC (clic en enlace) | < $0.10 | $0.10–0.18 | > $0.20 |
 | Costo por pago iniciado | < $2.00 | $2.00–3.00 | > $3.50 |
-| CPA (compra) | < $4.00 | $4.00–5.49 | ≥ $5.50 |
+| CPA (compra) | **< $3.00 (ideal: $3 o menos es excelente)** | $3.00–5.49 | ≥ $5.50 |
 
 Reglas para apagar un video (con otros mejores disponibles):
 - Gastó > **$2.50** y 0 pagos iniciados → apagar.
@@ -40,7 +40,8 @@ Presupuesto de arranque de testeo: **$10/conjunto** (con $5 casi no sale informa
 - Cambiar presupuesto máx. 1 vez cada 6 h para no reiniciar el aprendizaje.
 
 ## 4. Control del CPA
-- CPA del día entre $4.00 y $5.49 → mantener o escalar con prudencia.
+- CPA del día < $3.00 → excelente, escalar según la sección 3.
+- CPA del día entre $3.00 y $5.49 → mantener o escalar con prudencia.
 - CPA del día ≥ **$5.50** (con ≥ $15 gastados) → **amarrar** (bajar al mínimo). En la siguiente revisión, si baja de $5.50 volver al normal.
 - A las 12 a. m.: CPA promedio de 14 días > **$6.00** → apagar la campaña.
 - Un mal día no decide; decide el promedio de 7–14 días.
