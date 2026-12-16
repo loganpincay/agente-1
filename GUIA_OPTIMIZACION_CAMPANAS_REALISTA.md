@@ -35,7 +35,7 @@ Presupuesto de arranque de testeo: **$10/conjunto** (con $5 casi no sale informa
 - 2 ventas con CPA < $5.50 → subir a **$15–20**.
 - 3–4 ventas con CPA ≤ $5 → **$25–30**.
 - 5+ ventas con CPA ≤ $4.50 → subir 30–50 % cada 12 h (no duplicar de golpe).
-- Escalado agresivo solo con 8+ ventas y CPA ≤ $4: ×2.
+- Escalado agresivo (×2) solo con 8+ ventas y CPA **< $3.00**.
 - Mejor ventana: 8 p. m.–12 a. m.; en la tarde, subidas moderadas (+20–30 %).
 - Cambiar presupuesto máx. 1 vez cada 6 h para no reiniciar el aprendizaje.
 
