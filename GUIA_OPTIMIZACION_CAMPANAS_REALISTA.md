@@ -21,7 +21,7 @@ Por cada 100 pedidos creados: ~49 entregados y ~27 devueltos (cuestan flete).
 |---|---|---|---|
 | CPC (clic en enlace) | < $0.10 | $0.10–0.18 | > $0.20 |
 | Costo por pago iniciado | < $2.00 | $2.00–3.00 | > $3.50 |
-| CPA (compra) | < $4.00 | $4.00–5.50 | > $6.50 |
+| CPA (compra) | < $4.00 | $4.00–5.49 | ≥ $5.50 |
 
 Reglas para apagar un video (con otros mejores disponibles):
 - Gastó > **$2.50** y 0 pagos iniciados → apagar.
@@ -32,7 +32,7 @@ Reglas para apagar un video (con otros mejores disponibles):
 
 ## 3. Escalar
 Presupuesto de arranque de testeo: **$10/conjunto** (con $5 casi no sale información).
-- 2 ventas con CPA ≤ $5.50 → subir a **$15–20**.
+- 2 ventas con CPA < $5.50 → subir a **$15–20**.
 - 3–4 ventas con CPA ≤ $5 → **$25–30**.
 - 5+ ventas con CPA ≤ $4.50 → subir 30–50 % cada 12 h (no duplicar de golpe).
 - Escalado agresivo solo con 8+ ventas y CPA ≤ $4: ×2.
@@ -40,14 +40,14 @@ Presupuesto de arranque de testeo: **$10/conjunto** (con $5 casi no sale informa
 - Cambiar presupuesto máx. 1 vez cada 6 h para no reiniciar el aprendizaje.
 
 ## 4. Control del CPA
-- CPA del día entre $5.50 y $6.50 → mantener, no escalar.
-- CPA del día > **$6.50** (con ≥ $15 gastados) → **amarrar** (bajar al mínimo). Revisar en la siguiente revisión; si baja de $5.50 volver al normal.
-- A las 12 a. m.: CPA promedio de 14 días > **$7.00** → apagar la campaña (por encima de ese valor se pierde dinero).
+- CPA del día entre $4.00 y $5.49 → mantener o escalar con prudencia.
+- CPA del día ≥ **$5.50** (con ≥ $15 gastados) → **amarrar** (bajar al mínimo). En la siguiente revisión, si baja de $5.50 volver al normal.
+- A las 12 a. m.: CPA promedio de 14 días > **$6.00** → apagar la campaña.
 - Un mal día no decide; decide el promedio de 7–14 días.
 - Contar también la **confirmación real**: si menos de ~65 % de los pedidos quedan confirmados en Dropi, el CPA real es mayor que el de Meta.
 
 ## 5. Medianoche
-- 12 a. m.: bajar campañas/conjuntos a **$5** (no $2.50: con $2.50 casi no gasta y se pierde el aprendizaje).
+- 12 a. m.: bajar campañas/conjuntos a **$2.50**.
 - Excepción: campañas con 8+ ventas del día y CPA ≤ $4.50 → dejar en $10–15.
 - 5 a. m.: volver al presupuesto normal.
 
@@ -56,4 +56,4 @@ Presupuesto de arranque de testeo: **$10/conjunto** (con $5 casi no sale informa
 
 ## 7. Referencia del 15-dic (por qué se cambiaron los números)
 - CPC real: $0.09–0.24 (nunca < $0.05). Costo por pago iniciado real: $2.49–3.79.
-- Cuchillo test AB: gasto $24.90, 6 compras, CPA $4.15 → con la guía vieja ($4.00) habría quedado "amarrado" siendo el mejor resultado del día; con la nueva queda en "Excelente/Aceptable".
+- Cuchillo test AB: gasto $24.90, 6 compras, CPA $4.15 → con la guía vieja ($4.00) habría quedado "amarrado" siendo el mejor resultado del día; con la nueva queda en "Aceptable".
