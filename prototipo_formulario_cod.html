@@ -287,32 +287,8 @@ const COMBOS = [
 ];
 const PRIORITARIO = 1.99;
 
-const UBICACIONES = {
- "Azuay":["Cuenca","Girón","Gualaceo","Nabón","Paute","Pucará","San Fernando","Santa Isabel","Sigsig","Oña","Chordeleg","El Pan","Sevilla de Oro","Guachapala","Camilo Ponce Enríquez"],
- "Bolívar":["Guaranda","Chillanes","Chimbo","Echeandía","San Miguel","Caluma","Las Naves"],
- "Cañar":["Azogues","Biblián","Cañar","La Troncal","El Tambo","Déleg","Suscal"],
- "Carchi":["Tulcán","Bolívar","Espejo","Mira","Montúfar","San Pedro de Huaca"],
- "Chimborazo":["Riobamba","Alausí","Colta","Chambo","Chunchi","Guamote","Guano","Pallatanga","Penipe","Cumandá"],
- "Cotopaxi":["Latacunga","La Maná","Pangua","Pujilí","Salcedo","Saquisilí","Sigchos"],
- "El Oro":["Machala","Arenillas","Atahualpa","Balsas","Chilla","El Guabo","Huaquillas","Las Lajas","Marcabelí","Pasaje","Piñas","Portovelo","Santa Rosa","Zaruma"],
- "Esmeraldas":["Esmeraldas","Atacames","Eloy Alfaro","Muisne","Quinindé","Rioverde","San Lorenzo"],
- "Galápagos":["San Cristóbal","Isabela","Santa Cruz"],
- "Guayas":["Guayaquil","Durán","Daule","Samborondón","Milagro","Naranjal","Naranjito","El Triunfo","Balzar","Colimes","Balao","Playas","Posorja","Pedro Carbo","Salitre","Santa Lucía","Yaguachi","Simón Bolívar","Marcelino Maridueña","Lomas de Sargentillo","Isidro Ayora","Nobol","Palestina","El Empalme","Jujan"],
- "Imbabura":["Ibarra","Atuntaqui","Cotacachi","Otavalo","Pimampiro","Urcuquí"],
- "Loja":["Loja","Cariamanga","Catamayo","Celica","Chaguarpamba","Espíndola","Gonzanamá","Macará","Catacocha","Puyango","Saraguro","Sozoranga","Zapotillo","Pindal","Quilanga","Olmedo"],
- "Los Ríos":["Babahoyo","Baba","Buena Fe","Mocache","Montalvo","Palenque","Puebloviejo","Quevedo","Quinsaloma","Urdaneta","Valencia","Ventanas","Vinces"],
- "Manabí":["Portoviejo","Manta","Montecristi","Chone","El Carmen","Flavio Alfaro","Jama","Jaramijó","Jipijapa","Junín","Olmedo","Paján","Pedernales","Pichincha","Rocafuerte","San Vicente","Santa Ana","Bahía de Caráquez","Tosagua","Calceta","24 de Mayo"],
- "Morona Santiago":["Macas","Gualaquiza","Limón Indanza","Palora","Santiago","Sucúa","Huamboya","San Juan Bosco","Taisha","Logroño","Pablo Sexto","Tiwintza"],
- "Napo":["Tena","Archidona","El Chaco","Quijos","Carlos Julio Arosemena Tola"],
- "Orellana":["Francisco de Orellana (El Coca)","Aguarico","La Joya de los Sachas","Loreto"],
- "Pastaza":["Puyo","Mera","Santa Clara","Arajuno"],
- "Pichincha":["Quito","Cayambe","Machachi","Tabacundo","Sangolquí","San Miguel de los Bancos","Pedro Vicente Maldonado","Puerto Quito"],
- "Santa Elena":["Santa Elena","La Libertad","Salinas"],
- "Santo Domingo de los Tsáchilas":["Santo Domingo","La Concordia"],
- "Sucumbíos":["Lago Agrio","Shushufindi","Gonzalo Pizarro","Putumayo","Sucumbíos","Cascales","Cuyabeno"],
- "Tungurahua":["Ambato","Baños de Agua Santa","Cevallos","Mocha","Patate","Quero","Pelileo","Píllaro","Tisaleo"],
- "Zamora Chinchipe":["Zamora","Centinela del Cóndor","Chinchipe","El Pangui","Nangaritza","Palanda","Paquisha","Yacuambi","Yantzaza"]
-};
+/* Cobertura tomada de Dropi (list_departments / search_cities): {id, ciudades:[[nombre,id]]} */
+const UBICACIONES = {"AZUAY":{"id":53,"ciudades":[["CUENCA",876],["GIRON",877],["GUALACEO",878],["NABON",1306],["PAUTE",879],["PUCARA",1344],["SIGSIG",1788],["CHORDELEG",875],["SEVILLA DE ORO",1417],["GUACHAPALA",1237],["PONCE ENRIQUEZ",882],["CAMILO PONCE ENRIQUEZ",1789],["BAÑOS",1167]]},"BOLIVAR":{"id":50,"ciudades":[["GUARANDA",859],["CHIMBO",1189],["SAN JOSE DE CHIMBO",857],["CALUMA",1176],["LAS NAVES",1284],["CHILLANES",1188],["SAN MIGUEL DE BOLIVAR",860],["SALINAS DE GUARANDA",861]]},"CAÑAR":{"id":52,"ciudades":[["AZOGUES",869],["DELEG",1207],["SUSCAL",1426],["EL TAMBO",871],["LA TRONCAL",1271]]},"CARCHI":{"id":46,"ciudades":[["TULCAN",769],["BOLIVAR",765],["SAN GABRIEL",768],["ESPEJO",1855],["MIRA",767],["MONTUFAR",1856]]},"CHIMBORAZO":{"id":48,"ciudades":[["RIOBAMBA",842],["ALAUSI",837],["COLTA",845],["CHAMBO",838],["CHUNCHI",839],["GUAMOTE",840],["PENIPE",1330]]},"COTOPAXI":{"id":51,"ciudades":[["LATACUNGA",864],["LA MANA",862],["PANGUA",1325],["PUJILI",865],["SALCEDO",866],["SAQUISILI",867],["SIGCHOS",1420]]},"EL ORO":{"id":45,"ciudades":[["MACHALA",757],["ARENILLAS",754],["BALSAS",1163],["CHILLA",1858],["EL GUABO",755],["HUAQUILLAS",756],["LAS LAJAS",1859],["MARCABELI",1298],["PASAJE",758],["PINAS",759],["PORTOVELO",760],["ZARUMA",762]]},"ESMERALDAS":{"id":40,"ciudades":[["ESMERALDAS",651],["ATACAMES",653],["MUISNE",1304],["QUININDE",652],["LA CONCORDIA",1258]]},"GALAPAGOS":{"id":61,"ciudades":[["PUERTO BAQUERIZO MORENO",1056]]},"GUAYAS":{"id":44,"ciudades":[["GUAYAQUIL",732],["DURAN",710],["DAULE",709],["SAMBORONDON",727],["MILAGRO",718],["NARANJAL",719],["NARANJITO",720],["EL TRIUNFO",712],["BALZAR",707],["COLIMES",1198],["BALAO",706],["PLAYAS",724],["POSORJA",725],["PEDRO CARBO",723],["SALITRE",726],["SANTA LUCIA",730],["YAGUACHI",729],["SIMON BOLIVAR",731],["MARCELINO MARIDUEÑA",717],["LOMAS DE SARGENTILLO",716],["ISIDRO AYORA",713],["NOBOL",721],["PALESTINA",722],["EL EMPALME",1213],["ALFREDO BAQUERIZO MORENO",1145]]},"IMBABURA":{"id":47,"ciudades":[["IBARRA",774],["ATUNTAQUI",772],["COTACACHI",773],["OTAVALO",775],["PIMAMPIRO",776]]},"LOJA":{"id":54,"ciudades":[["LOJA",891],["CATAMAYO",889],["CELICA",895],["CHAGUARPAMBA",1184],["MACARA",896],["CATACOCHA",897],["ZAPOTILLO",1445],["PINDAL",1334],["SARAGURO",892],["GONZANAMA",890],["CARIAMANGA",894],["ALAMOR",1144],["AMALUZA",1150]]},"LOS RIOS":{"id":42,"ciudades":[["BABAHOYO",700],["BABA",689],["BUENA FE",701],["MOCACHE",699],["MONTALVO",697],["PALENQUE",691],["QUEVEDO",693],["URDANETA",1437],["VALENCIA",694],["VENTANAS",695],["VINCES",696],["EL EMPALME",711]]},"MANABI":{"id":41,"ciudades":[["PORTOVIEJO",678],["MANTA",666],["MONTECRISTI",667],["CHONE",662],["EL CARMEN",663],["FLAVIO ALFARO",664],["JAMA",665],["JIPIJAPA",657],["JUNIN",673],["OLMEDO",676],["PEDERNALES",668],["PICHINCHA",1331],["ROCAFUERTE",672],["SANTA ANA",675],["BAHIA DE CARAQUEZ",661],["TOSAGUA",671],["CALCETA",658],["24 DE MAYO",659],["PUERTO LOPEZ",669],["SUCRE",1095]]},"MORONA SANTIAGO":{"id":59,"ciudades":[["MACAS",912]]},"NAPO":{"id":57,"ciudades":[["TENA",906]]},"ORELLANA":{"id":55,"ciudades":[["FRANCISCO DE ORELLANA",898]]},"PASTAZA":{"id":58,"ciudades":[["PUYO",910]]},"PICHINCHA":{"id":43,"ciudades":[["QUITO",802],["CAYAMBE",798],["MACHACHI",800],["PEDRO MONCAYO",962],["PEDRO VICENTE MALDONADO",1881],["PUERTO QUITO",807],["RUMIÑAHUI",1104],["SANGOLQUI",803],["SAN MIGUEL DE LOS BANCOS",804],["TUMBACO",818]]},"SANTA ELENA":{"id":62,"ciudades":[["SANTA ELENA",923],["LA LIBERTAD",924],["SALINAS",920]]},"SANTO DOMINGO DE LOS TSACHILAS":{"id":63,"ciudades":[["SANTO DOMINGO",944],["LA CONCORDIA",945]]},"SUCUMBIOS":{"id":56,"ciudades":[["LAGO AGRIO",901],["NUEVA LOJA",903]]},"TUNGURAHUA":{"id":49,"ciudades":[["AMBATO",847],["BAÑOS",1166],["PELILEO",851],["PILLARO",852],["PATATE",855],["QUERO",853],["TISALEO",854],["CEVALLOS",849],["MOCHA",850]]},"ZAMORA CHINCHIPE":{"id":60,"ciudades":[["ZAMORA",916]]}};
 
 /* ---------- Ilustraciones ---------- */
 function cuchillo(x,y,rot,esc){
@@ -396,8 +372,8 @@ function actualizarTotales(){
       return;
     }
     const base = document.createElement("option"); base.value=""; base.textContent="Ciudad"; sc.appendChild(base);
-    UBICACIONES[sp.value].slice().sort(function(a,b){return a.localeCompare(b,"es")}).forEach(function(c){
-      const o=document.createElement("option"); o.value=c; o.textContent=c; sc.appendChild(o);
+    UBICACIONES[sp.value].ciudades.slice().sort(function(a,b){return a[0].localeCompare(b[0],"es")}).forEach(function(c){
+      const o=document.createElement("option"); o.value=c[0]; o.textContent=c[0]; o.dataset.id=c[1]; sc.appendChild(o);
     });
     sc.disabled = false;
     limpiarError("c-provincia");
@@ -489,7 +465,9 @@ function mostrarExito(nombre){
       nombre: nombre,
       whatsapp: normalizarTelefono($("#telefono").value),
       provincia: $("#provincia").value,
+      dropi_department_id: (UBICACIONES[$("#provincia").value]||{}).id,
       ciudad: $("#ciudad").value,
+      dropi_city_id: +($("#ciudad").selectedOptions[0]||{dataset:{}}).dataset.id,
       direccion: $("#direccion").value.trim(),
       referencia: $("#referencia").value.trim()
     },
